@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Research &amp; Track Record — KYGMIN</title>
+<title>Research — KYGMIN</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
 :root{
@@ -188,6 +188,17 @@ footer{border-top:3px solid var(--ink);padding:24px 0;}
   .stat .num{font-size:22px;}
   .rcard h3{font-size:14px;}
 }
+
+/* ── 포트폴리오 카드 ── */
+.pfgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.pfcard{display:block;border:3px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink);padding:15px 16px;transition:transform .1s, box-shadow .1s;}
+.pfcard:hover{transform:translate(1px,1px);box-shadow:4px 4px 0 var(--ink);}
+.pfcard .pn{font-family:var(--arch);font-weight:900;font-size:17px;letter-spacing:-.4px;}
+.pfcard .pd{font-size:13px;color:#3A3A38;margin-top:4px;line-height:1.55;}
+.pfcard .ps{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#6B6B67;margin-top:10px;}
+.pfcard .pv{font-family:var(--mono);font-size:12px;font-weight:600;margin-top:8px;padding-top:8px;border-top:2px solid var(--gray);}
+.pfcard .pv .up{color:var(--green-deep);} .pfcard .pv .dn{color:var(--red);}
+.pfcard .go{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--green-deep);margin-top:8px;display:block;}
 </style>
 <script>
 window.KYG_LANG=(function(){try{var v=localStorage.getItem('kyg_lang');if(v==='kr'||v==='en')return v;}catch(e){}return 'en';})();
@@ -210,6 +221,7 @@ if(window.KYG_LANG!=='en'){
       <a href="index.html"><span class="tx" data-en="Home" data-kr="홈">Home</span></a>
       <a href="index.html#portfolio"><span class="tx" data-en="Careers" data-kr="경력">Careers</span></a>
       <a class="on" href="research.html"><span class="tx" data-en="Research" data-kr="리서치">Research</span></a>
+      <a href="portfolios.html"><span class="tx" data-en="Portfolios" data-kr="포트폴리오">Portfolios</span></a>
       <a href="cv.html">CV &#128274;</a>
     </div>
   </div>
@@ -217,10 +229,9 @@ if(window.KYG_LANG!=='en'){
 
 <header>
   <div class="wrap">
-    <span class="sec-tag tx" data-en="INDEPENDENT RESEARCH &amp; TRACK RECORD" data-kr="독립 리서치 &amp; 운용 기록">INDEPENDENT RESEARCH &amp; TRACK RECORD</span>
+    <span class="sec-tag tx" data-en="INDEPENDENT RESEARCH" data-kr="독립 리서치">INDEPENDENT RESEARCH</span>
     <h1><span class="box"><span class="tx" data-en="RESEARCH" data-kr="리서치">RESEARCH</span></span></h1>
-    <p class="hero-sub tx" data-en="From running my own book to the research behind it." data-kr="개인 자산 운용부터 그 뒤의 리서치까지.">From running my own book to the research behind it.</p>
-    <p class="hero-note"><span class="tx" data-en="AS OF" data-kr="기준일">AS OF</span> <span id="asof">—</span></p>
+    <p class="hero-sub tx" data-en="Sector work and single-name valuations, written in a personal capacity." data-kr="개인 자격으로 쓴 섹터 리서치와 개별 종목 밸류에이션.">Sector work and single-name valuations, written in a personal capacity.</p>
   </div>
 </header>
 
@@ -228,31 +239,8 @@ if(window.KYG_LANG!=='en'){
   <div class="wrap">
 
     <div class="section">
-      <h2 class="tx" data-en="Track Record" data-kr="운용 기록">Track Record</h2>
-
-      <div class="stat-grid" id="stats"></div>
-
-      <div class="chartcard">
-
-        <div class="filters" id="sleevepick" style="margin-bottom:12px;"></div>
-        <div class="chartbox" id="chartbox"><div class="tip" id="tip"></div></div>
-        <p class="methodnote" id="methodnote"></p>
-        <details class="tableview">
-          <summary class="tx" data-en="View as table" data-kr="데이터를 표로 보기">View as table</summary>
-          <div id="seriestable"></div>
-        </details>
-      </div>
-
-      <div class="filters" style="margin-top:24px;">
-        <button class="chip on" data-book="held"><span class="tx" data-en="HELD" data-kr="보유">HELD</span></button>
-        <button class="chip" data-book="closed"><span class="tx" data-en="CLOSED" data-kr="청산">CLOSED</span></button>
-      </div>
-      <div class="wrapscroll" style="margin-top:10px;">
-        <table class="tbl" id="holdings"></table>
-      </div>
-      <p class="privacy" id="privacy"></p>
-      <div id="timeline"></div>
-      <div id="closednotes"></div>
+      <h2 class="tx" data-en="Portfolios" data-kr="운용 포트폴리오">Portfolios</h2>
+      <div class="pfgrid"><a class="pfcard" href="portfolios.html#ae500"><div class="pn">KYGMIN AE500</div><div class="tx pd" data-en="Stocks I choose on my own judgement, measured against the S&amp;P 500." data-kr="직접 판단해 고른 종목. S&amp;P 500과 비교합니다.">Stocks I choose on my own judgement, measured against the S&amp;P 500.</div><div class="tx ps" data-en="DISCRETIONARY · SINCE APR 2024" data-kr="재량 · 2024-04부터">DISCRETIONARY · SINCE APR 2024</div><div class="pv" id="ae500val">—</div><span class="tx go" data-en="Open →" data-kr="보기 →">Open →</span></a><a class="pfcard" href="portfolios.html#vt10"><div class="pn">KYGMIN VT10</div><div class="tx pd" data-en="US equities and Treasuries, sized to a 10% volatility target." data-kr="변동성 10%에 맞춰 미국 주식과 국채 비중을 조절합니다.">US equities and Treasuries, sized to a 10% volatility target.</div><div class="tx ps" data-en="SYSTEMATIC · STARTS 7 JAN 2027" data-kr="시스템 · 2027-01-07 시작">SYSTEMATIC · STARTS 7 JAN 2027</div><div class="tx pv" data-en="Rules and verdict criteria fixed before the start." data-kr="시작 전에 규칙과 판정 기준을 고정했습니다.">Rules and verdict criteria fixed before the start.</div><span class="tx go" data-en="Open →" data-kr="보기 →">Open →</span></a><a class="pfcard" href="portfolios.html#xf4"><div class="pn">KYGMIN XF4</div><div class="tx pd" data-en="Market-neutral long/short across 50 crypto perpetuals, four factors." data-kr="코인 50개, 네 팩터로 고르는 시장중립 롱/숏.">Market-neutral long/short across 50 crypto perpetuals, four factors.</div><div class="tx ps" data-en="SYSTEMATIC · LIVE SINCE 22 OCT 2026" data-kr="시스템 · 2026-10-22 실계좌 시작">SYSTEMATIC · LIVE SINCE 22 OCT 2026</div><div class="tx pv" data-en="52-week verdict in Oct 2027." data-kr="2027-10 52주 판정.">52-week verdict in Oct 2027.</div><span class="tx go" data-en="Open →" data-kr="보기 →">Open →</span></a></div>
     </div>
 
     <div class="section">
@@ -282,7 +270,7 @@ if(window.KYG_LANG!=='en'){
 <footer>
   <div class="foot-inner">
     <span>KYGMIN</span>
-    <span class="tx" data-en="RESEARCH &amp; TRACK RECORD" data-kr="리서치 &amp; 운용 기록">RESEARCH &amp; TRACK RECORD</span>
+    <span class="tx" data-en="RESEARCH" data-kr="리서치">RESEARCH</span>
   </div>
 </footer>
 
@@ -369,8 +357,7 @@ window.KYG_TX=(function(){
     .catch(function(err){console.error('RENDER FAIL',err);document.getElementById('list').innerHTML='<p class="empty">index.json 을 읽지 못했습니다.</p>';});
 
   function render(){
-    document.getElementById('asof').textContent=D.portfolio.as_of;
-    renderStats(); renderSleevePick(); renderChart(); renderSeriesTable(); renderHoldings(); renderCoverage(); buildYears(); renderList();
+    renderCard(); renderCoverage(); buildYears(); renderList();
     window.KYG_TX.scan(document);
   }
 
@@ -393,337 +380,16 @@ window.KYG_TX=(function(){
     return p.weight*(p.last_price/p.avg_buy)/tot;
   }
 
-  /* ── 요약 타일 ── */
-  function renderStats(){
-    var box=document.getElementById('stats'); box.innerHTML='';
-    D.portfolio.sleeves.forEach(function(sl){
-      var a=sleeveAgg(sl.roles);
-      var d=el('div','stat');
-      d.appendChild(el('div','num'+(a.ret>=0?' up':''),pct(a.ret,2)));
-      d.appendChild(tx('div','lbl',sl.label_en,sl.label_kr));
-      var se=(D.portfolio.series||[]).filter(function(x){return x.key===sl.key;})[0];
-      if(se&&se.bench&&se.bench.length){
-        var bp=Math.round((se.points[se.points.length-1][1]-se.bench[se.bench.length-1][1])*10000);
-        var v=el('div','vs'+(bp>=0?' up':' dn'),(bp>=0?'+':'−')+Math.abs(bp)+'bp');
-        v.appendChild(tx('span',' vsl',' vs S&P','  S&P 대비'));
-        d.appendChild(v);
-      }
-      box.appendChild(d);
-    });
-  }
-
-  function mnum(m){ return parseInt(m.slice(0,4),10)*12 + parseInt(m.slice(5,7),10) - 1; }
-  var SLCOL={all:'#2BB673',ex_eq:'#A32D2D',stocks:'#2F6FB5',picks:'#C77B0A'};
-  var picked=['all'];
-
-  /* ── 선 그래프. 벤치마크는 "같은 달에 같은 원가 비중을 SPYM 에 넣었다면"으로 만든다.
-        자금과 시점을 고정하고 종목 선택만 바꾼 비교라야 공정하다. ── */
-  function renderChart(){
-    var SER=D.portfolio.series||[];
-    if(!SER.length||!SER[0].points){ document.getElementById('chartbox').innerHTML=''; return; }
-    var sel=SER.filter(function(x){return picked.indexOf(x.key)>=0;});
-    if(!sel.length){ sel=[SER[0]]; picked=[SER[0].key]; }
-    var lines=[];
-    sel.forEach(function(x){
-      var sl=D.portfolio.sleeves.filter(function(y){return y.key===x.key;})[0];
-      lines.push({pts:x.points,color:SLCOL[x.key]||'#141414',dash:null,
-                  en:sl.label_en,kr:sl.label_kr});
-    });
-    var prim=sel[0];
-    lines.push({pts:prim.bench,color:'#141414',dash:'7 4',
-                en:D.portfolio.bench_label_en,kr:D.portfolio.bench_label_kr});
-
-    var W=760,H=290,L=44,R=74,T=14,B=30;
-    var months=[],lo=0,hi=0;
-    lines.forEach(function(l){l.pts.forEach(function(q){
-      if(months.indexOf(q[0])<0)months.push(q[0]);
-      lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1]);});});
-    months.sort();
-    var m0=mnum(months[0]),m1=mnum(months[months.length-1]),span=Math.max(m1-m0,1);
-    var pad=(hi-lo)*0.14||0.02; lo-=pad; hi+=pad;
-    function X(m){return L+(mnum(m)-m0)/span*(W-L-R);}
-    function Y(v){return T+(hi-v)*(H-T-B)/(hi-lo);}
-
-    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative return versus benchmark">';
-    var ticks=[];for(var i=0;i<=4;i++)ticks.push(lo+(hi-lo)/4*i);
-    ticks.forEach(function(t){
-      svg+='<line x1="'+L+'" y1="'+Y(t).toFixed(1)+'" x2="'+(W-R)+'" y2="'+Y(t).toFixed(1)+'" stroke="#DDDDD8" stroke-width="1"/>'
-        +'<text x="'+(L-7)+'" y="'+(Y(t)+4).toFixed(1)+'" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#6B6B67">'+(t*100).toFixed(0)+'%</text>';
-    });
-    if(lo<0&&hi>0)svg+='<line x1="'+L+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-R)+'" y2="'+Y(0).toFixed(1)+'" stroke="#141414" stroke-width="2"/>';
-    months.forEach(function(m){
-      if(m.slice(5)==='01'||m===months[0])
-        svg+='<text x="'+X(m).toFixed(1)+'" y="'+(H-9)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#6B6B67">'+m.slice(2).replace('-','.')+'</text>';
-    });
-    lines.forEach(function(l){
-      var d=l.pts.map(function(q,i){return (i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1);}).join(' ');
-      svg+='<path d="'+d+'" fill="none" stroke="'+l.color+'" stroke-width="'+(l.dash?2:2.6)+'"'+(l.dash?' stroke-dasharray="'+l.dash+'"':'')+'/>';
-      var last=l.pts[l.pts.length-1];
-      svg+='<text x="'+(X(last[0])+7)+'" y="'+(Y(last[1])+4).toFixed(1)+'" font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600" fill="'+l.color+'">'+pct(last[1],1)+'</text>';
-    });
-    svg+='<line id="cross" x1="0" y1="'+T+'" x2="0" y2="'+(H-B)+'" stroke="#141414" stroke-width="1" opacity="0"/>';
-    svg+='<rect id="hit" x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent"/></svg>';
-
-    var boxEl=document.getElementById('chartbox');
-    boxEl.innerHTML='<div class="tip" id="tip"></div>'+svg;
-    var lg=el('div','legend');
-    lines.forEach(function(l){
-      var sp=el('span',l.dash?'b':'');
-      var i2=el('i');i2.style.borderTopColor=l.color;
-      if(l.dash)i2.style.borderTopStyle='dashed';
-      sp.appendChild(i2);sp.appendChild(tx('span','',l.en,l.kr));lg.appendChild(sp);
-    });
-    boxEl.insertBefore(lg,boxEl.firstChild.nextSibling);
-
-    var tip=document.getElementById('tip');
-    var svgEl=boxEl.querySelector('svg'),cross=boxEl.querySelector('#cross'),hit=boxEl.querySelector('#hit');
-    hit.addEventListener('mousemove',function(ev){
-      var r=svgEl.getBoundingClientRect(), cx=(ev.clientX-r.left)*(W/r.width);
-      var best=months[0],bd=1e9;
-      months.forEach(function(m){var d=Math.abs(X(m)-cx);if(d<bd){bd=d;best=m;}});
-      var kr=(window.KYG_TX.lang()==='kr');
-      var html='<b>'+best+'</b>';
-      lines.forEach(function(l){
-        var q=l.pts.filter(function(z){return z[0]===best;})[0];
-        if(q)html+='<br><span style="color:'+(l.color==='#141414'?'#DDDDD8':l.color)+'">'+(kr?l.kr:l.en)+'</span> '+pct(q[1],1);
-      });
-      tip.innerHTML=html;
-      cross.setAttribute('x1',X(best));cross.setAttribute('x2',X(best));cross.setAttribute('opacity','0.3');
-      var px=X(best)*(r.width/W);
-      tip.style.left=Math.min(Math.max(px-tip.offsetWidth/2,0),r.width-tip.offsetWidth)+'px';
-      tip.style.top='4px';tip.style.opacity='1';
-    });
-    hit.addEventListener('mouseleave',function(){tip.style.opacity='0';cross.setAttribute('opacity','0');});
-
-    var rb=D.meta.return_basis;
-    var enN='Last updated '+D.portfolio.price_as_of+'. '+rb.note_en;
-    var krN=D.portfolio.price_as_of+' 기준. '+rb.note_kr;
-    var mn=document.getElementById('methodnote');
-    mn.className='methodnote tx';mn.dataset.en=enN;mn.dataset.kr=krN;mn.textContent=enN;
-  }
-
-  function renderSleevePick(){
-    var box=document.getElementById('sleevepick'); box.innerHTML='';
-    D.portfolio.sleeves.forEach(function(sl){
-      var b=el('button','chip sl'+(picked.indexOf(sl.key)>=0?' on':''));
-      b.dataset.sleeve=sl.key;
-      b.style.borderLeft='6px solid '+(SLCOL[sl.key]||'#141414');
-      b.appendChild(tx('span','',sl.label_en,sl.label_kr));
-      b.addEventListener('click',function(){
-        var i=picked.indexOf(sl.key);
-        if(i>=0){ if(picked.length>1) picked.splice(i,1); } else picked.push(sl.key);
-        renderSleevePick(); renderChart(); window.KYG_TX.scan(document);
-      });
-      box.appendChild(b);
-    });
-  }
-
-  /* ── 보유 타임라인. 언제부터 들고 있는지를 월 단위로만 보여준다. ── */
-  function renderTimeline(){
-    var box=document.getElementById('timeline'); box.innerHTML='';
-    if(book!=='held') return;
-    var rows=D.portfolio.positions.filter(function(p){return p.status==='active'&&p.opened;});
-    if(!rows.length) return;
-    var nowM=mnum(D.portfolio.as_of.slice(0,7))+1;
-    var minM=Math.min.apply(null,rows.map(function(p){return mnum(p.opened);}));
-    var span=nowM-minM;
-    rows.sort(function(a,b){return mnum(a.opened)-mnum(b.opened);});
-    var head=document.createElement('h4');head.className='tl-head tx';
-    head.dataset.en=D.portfolio.timeline_head_en;head.dataset.kr=D.portfolio.timeline_head_kr;
-    head.textContent=D.portfolio.timeline_head_en;box.appendChild(head);
-    var grid=el('div','tl');
-    rows.forEach(function(p){
-      var st=mnum(p.opened), r=p.last_price/p.avg_buy-1;
-      var row=el('div','tl-row');
-      row.appendChild(el('span','tl-tk',p.ticker));
-      var track=el('span','tl-track');
-      var bar=el('span','tl-bar'+(r<0?' dn':''));
-      bar.style.left=((st-minM)/span*100)+'%';
-      bar.style.width=((nowM-st)/span*100)+'%';
-      bar.appendChild(el('b','',p.opened.replace('-','.')));
-      track.appendChild(bar);row.appendChild(track);
-      row.appendChild(el('span','tl-val'+(r>=0?' up':' dn'),pct(r,1)));
-      var mo=el('span','tl-mo tx');mo.dataset.en=(nowM-st)+' mo';mo.dataset.kr=(nowM-st)+'개월';
-      mo.textContent=mo.dataset.en;row.appendChild(mo);
-      grid.appendChild(row);
-    });
-    box.appendChild(grid);
-    window.KYG_TX.scan(box);
-  }
-
-  function renderSeriesTable(){
-    var det=document.querySelector('details.tableview');
-    var SER=(D.portfolio.series||[]).filter(function(x){return x.key===picked[0];})[0];
-    if(!SER){ det.style.display='none'; return; }
-    det.style.display='';
-    var t='<table class="tbl"><thead><tr><th>MONTH</th><th>PORTFOLIO</th><th>BENCHMARK</th></tr></thead><tbody>';
-    SER.points.forEach(function(q,i){
-      t+='<tr><td class="tk">'+q[0]+'</td><td>'+pct(q[1],1)+'</td><td>'+pct(SER.bench[i][1],1)+'</td></tr>';
-    });
-    document.getElementById('seriestable').innerHTML=t+'</tbody></table>';
-  }
-
-  /* ── 보유 현황 / 청산 기록. 실현 수익률과 등락률은 저장하지 않고 단가에서 계산한다.
-        저장해 두면 언젠가 단가와 어긋나기 때문이다. ── */
-  var book='held';
-  function qnum(q){ if(!q) return null; return parseInt(q.slice(0,4),10)*4 + parseInt(q.slice(5),10); }
-  function nameCell(p,withTicker){
-    var nm='<span class="nm tx" data-en="'+p.name_en+'" data-kr="'+p.name_kr+'">'+p.name_en+'</span>';
-    return withTicker ? '<span class="tk">'+p.ticker+'</span> '+nm : nm;
-  }
-  function head(en,kr){
-    var h='<thead><tr>';
-    en.forEach(function(c,i){h+='<th><span class="tx" data-en="'+c+'" data-kr="'+kr[i]+'">'+c+'</span></th>';});
-    return h+'</tr></thead><tbody>';
-  }
-  function delta(v){
-    var cls=v>=0?'up':'dn';
-    return '<span class="'+cls+'">'+(v>=0?'+':'−')+Math.abs(v*100).toFixed(1)+'%</span>';
-  }
-
-  function renderHoldings(){
-    var t=document.getElementById('holdings'), pv=document.getElementById('privacy'), h;
-    if(book==='held'){
-      var anyQ=D.portfolio.positions.some(function(p){return p.status==='active'&&p.opened_q;});
-      h=anyQ
-        ? head(['POSITION','FIRST BUY','COST WT','MKT WT','AVG BUY','PRICE','VS AVG BUY'],
-               ['종목','최초 매수','원가 비중','평가 비중','평균 매수가','현재가','매수가 대비'])
-        : head(['POSITION','COST WT','MKT WT','AVG BUY','PRICE','VS AVG BUY'],
-               ['종목','원가 비중','평가 비중','평균 매수가','현재가','매수가 대비']);
-      var RL=D.portfolio.role_labels||{};
-      D.portfolio.positions.filter(function(p){return p.status==='active';})
-        .sort(function(a,b){return b.weight-a.weight;}).forEach(function(p){
-        var flag='';
-        if(RL[p.role])flag='<span class="flag r-'+p.role+' tx" data-en="'+RL[p.role].en+'" data-kr="'+RL[p.role].kr+'">'+RL[p.role].en+'</span>';
-        var d=(p.last_price!=null&&p.avg_buy)?delta(p.last_price/p.avg_buy-1):'—';
-        h+='<tr><td>'+nameCell(p,true)+flag+'</td>'
-          +(anyQ?'<td class="muted">'+(p.opened_q||'—')+'</td>':'')
-          +'<td>'+(p.weight*100).toFixed(2)+'%</td>'
-          +'<td>'+(mktWeight(p)*100).toFixed(2)+'%</td>'
-          +'<td>$'+p.avg_buy.toFixed(2)+'</td>'
-          +'<td>$'+p.last_price.toFixed(2)+'</td>'
-          +'<td>'+d+'</td></tr>';
-      });
-      var e=(D.portfolio.disclosure_en+' '+D.portfolio.entry_note_en).trim();
-      var k=(D.portfolio.disclosure_kr+' '+D.portfolio.entry_note_kr).trim();
-      pv.dataset.en=e;pv.dataset.kr=k;
-    } else {
-      h=head(['POSITION','BOUGHT','SOLD','AVG BUY','AVG SELL','REALISED','HELD'],
-             ['종목','매수','매도','평균 매수가','평균 매도가','실현 수익률','보유']);
-      var rows=D.portfolio.positions.filter(function(p){return p.status==='closed';})
-        .sort(function(a,b){return qnum(b.closed_q)-qnum(a.closed_q);});
-      if(!rows.length){
-        h+='<tr><td colspan="7" class="muted"><span class="tx" data-en="No closed positions yet." data-kr="아직 청산한 종목이 없습니다.">No closed positions yet.</span></td></tr>';
-      }
-      rows.forEach(function(p){
-        var q=qnum(p.closed_q)-qnum(p.opened_q);
-        h+='<tr><td>'+nameCell(p,true)+'</td>'
-          +'<td>'+p.opened_q+'</td><td>'+p.closed_q+'</td>'
-          +'<td>$'+p.avg_buy.toFixed(2)+'</td><td>$'+p.avg_sell.toFixed(2)+'</td>'
-          +'<td>'+delta(p.avg_sell/p.avg_buy-1)+'</td>'
-          +'<td>'+q+'Q</td></tr>';
-      });
-      pv.dataset.en=D.portfolio.closed_note_en;
-      pv.dataset.kr=D.portfolio.closed_note_kr;
-    }
-    t.innerHTML=h+'</tbody></table>';
-    renderTimeline(); renderPosNotes();
-    pv.className='privacy tx';
-    pv.textContent=pv.dataset[window.KYG_TX.lang()]||pv.dataset.en;
-    pv._s=null; window.KYG_TX.scan(document.getElementById('holdings').parentNode.parentNode);
-  }
-
-  /* 청산 사유. 결과 태그(적중/파기/교체)를 붙여 두면 읽는 사람이
-     "이 사람은 자기가 틀린 걸 몇 번 인정했나"를 셀 수 있다. */
-  function renderPosNotes(){
-    var box=document.getElementById('closednotes');
+  /* ── 포트폴리오 카드. AE500 대표 수치(리서치 픽 vs S&P 500)는 portfolios.html 과 같은 시계열에서 읽는다. ── */
+  function renderCard(){
+    var box=document.getElementById('ae500val');
+    var se=(D.portfolio.series||[]).filter(function(x){return x.key==='picks';})[0];
+    if(!se||!se.points.length){box.textContent='';return;}
+    var v=se.points[se.points.length-1][1], b=se.bench[se.bench.length-1][1];
     box.innerHTML='';
-    if(book==='held'){ renderHeldNotes(box); return; }
-    var rows=D.portfolio.positions.filter(function(p){return p.status==='closed';})
-      .sort(function(a,b){return qnum(b.closed_q)-qnum(a.closed_q);});
-    if(!rows.length) return;
-    var head=document.createElement('h4');
-    head.className='tx';head.dataset.en=D.portfolio.notes_head_en;head.dataset.kr=D.portfolio.notes_head_kr;
-    head.textContent=D.portfolio.notes_head_en;
-    box.appendChild(head);
-    var LB=D.portfolio.outcome_labels||{};
-    rows.forEach(function(p){
-      var kind=p.outcome==='thesis_broken'?'broken':(p.outcome==='thesis_confirmed'?'confirmed':'');
-      var d=document.createElement('div');
-      d.className='cnote'+(kind?' '+kind:'');
-      var who=document.createElement('span');
-      who.className='who';who.textContent=p.ticker+' · '+p.closed_q;
-      d.appendChild(who);
-      if(p.outcome&&LB[p.outcome]){
-        var oc=document.createElement('span');
-        oc.className='oc'+(kind?' '+kind:'')+' tx';
-        oc.dataset.en=LB[p.outcome].en;oc.dataset.kr=LB[p.outcome].kr;oc.textContent=LB[p.outcome].en;
-        d.appendChild(oc);
-      }
-      /* 청산 사유는 exit_note 에 둔다. note 는 진입 논지라 수정하지 않는다 —
-         둘을 나란히 보여야 읽는 사람이 결과 태그를 스스로 판정할 수 있다. */
-      var xe=p.exit_note_en||p.note_en, xk=p.exit_note_kr||p.note_kr;
-      var txt=document.createElement('span');
-      txt.className='tx';txt.dataset.en=xe;txt.dataset.kr=xk;txt.textContent=xe;
-      d.appendChild(txt);
-      if(p.exit_note_en&&(p.note_en||p.note_kr)){
-        /* .tx 는 평문 전용이라(스크램블이 textContent 로 다룬다) 라벨과 본문을 따로 둔다 */
-        var th=document.createElement('span');th.className='thesis';
-        var lb=document.createElement('b');lb.className='tx';
-        lb.dataset.en='ENTRY THESIS'+(p.note_recorded?' · WRITTEN '+p.note_recorded:'');
-        lb.dataset.kr='진입 논지'+(p.note_recorded?' · '+p.note_recorded+' 기록':'');
-        lb.textContent=lb.dataset.en;th.appendChild(lb);
-        var tt=document.createElement('span');tt.className='tx';
-        tt.dataset.en=p.note_en;tt.dataset.kr=p.note_kr;tt.textContent=p.note_en;th.appendChild(tt);
-        d.appendChild(th);
-      }
-      if(p.research_slug){
-        var r=D.research.filter(function(x){return x.slug===p.research_slug;})[0];
-        if(r){
-          d.appendChild(document.createTextNode(' '));
-          var a=document.createElement('a');
-          a.className='src';a.href=r.page||r.pdf||'#';
-          if(!r.page){a.target='_blank';a.rel='noopener';}
-          var sp=document.createElement('span');
-          sp.className='tx';sp.dataset.en='Read the original thesis ('+r.date+') →';
-          sp.dataset.kr='당시 논지 보기 ('+r.date+') →';sp.textContent=sp.dataset.en;
-          a.appendChild(sp);d.appendChild(a);
-        }
-      }
-      box.appendChild(d);
-    });
-    window.KYG_TX.scan(box);
-  }
-
-  /* 보유 사유. 리포트가 있는 종목은 한 줄 + 링크로 끝내고, 없는 종목은 이 줄이 유일한 기록이다. */
-  function renderHeldNotes(box){
-    var rows=D.portfolio.positions.filter(function(p){return p.status==='active'&&(p.note_kr||p.note_en);});
-    if(!rows.length) return;
-    var head=document.createElement('h4');
-    head.className='tx';head.dataset.en=D.portfolio.held_head_en;head.dataset.kr=D.portfolio.held_head_kr;
-    head.textContent=D.portfolio.held_head_en;box.appendChild(head);
-    var RL=D.portfolio.role_labels||{};
-    rows.sort(function(a,b){return b.weight-a.weight;}).forEach(function(p){
-      var d=document.createElement('div');d.className='cnote';
-      var who=document.createElement('span');who.className='who';who.textContent=p.ticker;d.appendChild(who);
-      if(RL[p.role]){
-        var oc=document.createElement('span');oc.className='oc tx';
-        oc.dataset.en=RL[p.role].en;oc.dataset.kr=RL[p.role].kr;oc.textContent=RL[p.role].en;d.appendChild(oc);
-      }
-      var t=document.createElement('span');t.className='tx';
-      t.dataset.en=p.note_en;t.dataset.kr=p.note_kr;t.textContent=p.note_en;d.appendChild(t);
-      var r=D.research.filter(function(x){return (x.tickers||[]).indexOf(p.ticker)>=0;})[0];
-      if(r){
-        d.appendChild(document.createTextNode(' '));
-        var a=document.createElement('a');a.className='src';a.href=r.page||r.pdf||'#';
-        if(!r.page){a.target='_blank';a.rel='noopener';}
-        var sp=document.createElement('span');sp.className='tx';
-        sp.dataset.en='Read the research ('+r.date+') →';sp.dataset.kr='리서치 보기 ('+r.date+') →';
-        sp.textContent=sp.dataset.en;a.appendChild(sp);d.appendChild(a);
-      }
-      box.appendChild(d);
-    });
-    window.KYG_TX.scan(box);
+    var en='Research picks '+pct(v,1)+' · S&P 500 '+pct(b,1)+' ('+D.portfolio.price_as_of+')';
+    var kr='리서치 픽 '+pct(v,1)+' · S&P 500 '+pct(b,1)+' ('+D.portfolio.price_as_of+' 기준)';
+    box.appendChild(tx('span','',en,kr));
   }
 
   function renderCoverage(){
@@ -751,11 +417,11 @@ window.KYG_TX=(function(){
     if(h.status==='closed'){
       var rr=(h.avg_sell/h.avg_buy-1);
       var sign=(rr>=0?'+':'−')+Math.abs(rr*100).toFixed(1)+'%';
-      return {en:'The author held '+h.ticker+' at publication and closed the position in '+h.closed_q+' at a realised '+sign+'. The record is in Track Record above.',
-              kr:'작성 시점에 저자는 '+h.ticker+'를 보유하고 있었고, '+h.closed_q+'에 실현 '+sign+'로 청산했습니다. 기록은 위 운용 기록에 있습니다.'};
+      return {en:'The author held '+h.ticker+' at publication and closed the position in '+h.closed_q+' at a realised '+sign+'. The record is on the Portfolios page (KYGMIN AE500).',
+              kr:'작성 시점에 저자는 '+h.ticker+'를 보유하고 있었고, '+h.closed_q+'에 실현 '+sign+'로 청산했습니다. 기록은 운용 포트폴리오 페이지(KYGMIN AE500)에 있습니다.'};
     }
-    var e='As of publication the author held '+h.ticker+'. The position weight ('+(h.weight*100).toFixed(1)+'%) is disclosed in Track Record above.';
-    var k='작성 시점 기준 저자는 '+h.ticker+'를 보유 중이며, 보유 비중('+(h.weight*100).toFixed(1)+'%)은 위 운용 기록에 공개돼 있습니다.';
+    var e='As of publication the author held '+h.ticker+'. The position weight ('+(h.weight*100).toFixed(1)+'%) is disclosed on the Portfolios page (KYGMIN AE500).';
+    var k='작성 시점 기준 저자는 '+h.ticker+'를 보유 중이며, 보유 비중('+(h.weight*100).toFixed(1)+'%)은 운용 포트폴리오 페이지(KYGMIN AE500)에 공개돼 있습니다.';
     if(h.status==='legacy'){
       e+=' Acquired before employment; disposal is restricted.';
       k+=' 입사 전 취득한 종목으로 처분이 제한돼 있습니다.';
@@ -823,14 +489,8 @@ window.KYG_TX=(function(){
       b.classList.add('on');filter=b.dataset.f;renderList();
     });
   });
-  document.querySelectorAll('.chip[data-book]').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('.chip[data-book]').forEach(function(x){x.classList.remove('on');});
-      b.classList.add('on');book=b.dataset.book;renderHoldings();window.KYG_TX.scan(document);
-    });
-  });
   document.getElementById('q').addEventListener('input',function(e){q=e.target.value;renderList();});
-  window.KYG_ONLANG=function(){ if(D){ renderList(); renderHoldings(); window.KYG_TX.scan(document); } };
+  window.KYG_ONLANG=function(){ if(D){ renderList(); window.KYG_TX.scan(document); } };
 })();
 </script>
 
