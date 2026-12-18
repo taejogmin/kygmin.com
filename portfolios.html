@@ -193,6 +193,15 @@ footer{border-top:3px solid var(--ink);padding:24px 0;}
 .overview .tbl td{white-space:normal;}
 .overview .tbl td:first-child{white-space:nowrap;}
 .overview a{border-bottom:2px solid var(--green);font-weight:600;}
+.riskbox{margin:-4px 0 26px;}
+.riskbox h3{font-family:var(--arch);font-size:15px;font-weight:800;margin:0 0 8px;}
+.riskbox .tbl td,.riskbox .tbl th{text-align:right;}
+.riskbox .tbl td:first-child,.riskbox .tbl th:first-child{text-align:left;}
+.riskbox .tbl td.win{color:var(--green-deep);font-weight:700;} .riskbox .tbl td.lose{color:var(--red);font-weight:700;}
+.riskbox .hit{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 8px;}
+.riskbox .hit .lbl{font-family:var(--mono);font-size:11px;color:#4A4A46;}
+.riskbox .hit .big{font-family:var(--arch);font-weight:900;font-size:26px;letter-spacing:-1px;}
+.riskbox .rnote{font-family:var(--mono);font-size:10.5px;color:#6B6B67;line-height:1.65;margin-top:8px;}
 @media (max-width:640px){.overview .tbl th:nth-child(2),.overview .tbl td:nth-child(2),.overview .tbl th:nth-child(3),.overview .tbl td:nth-child(3){display:none;}.overview .tbl th,.overview .tbl td{padding:10px 6px;font-size:12px;}.overview .tbl th{white-space:normal;}}
 .tabs{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 26px;}
 .tab{font-family:var(--arch);font-weight:900;font-size:14px;letter-spacing:-.2px;border:3px solid var(--ink);
@@ -263,7 +272,7 @@ if(window.KYG_LANG!=='en'){
 
 <header><div class="wrap"><span class="tx sec-tag" data-en="KYGMIN PORTFOLIOS" data-kr="KYGMIN 운용 포트폴리오">KYGMIN PORTFOLIOS</span><h1><span class="box"><span class="tx" data-en="PORTFOLIOS" data-kr="포트폴리오">PORTFOLIOS</span></span></h1><p class="tx hero-sub" data-en="One discretionary book and two systematic strategies, each with its rules and record in the open." data-kr="재량 운용 하나와 시스템 전략 둘. 각각의 규칙과 기록을 공개합니다.">One discretionary book and two systematic strategies, each with its rules and record in the open.</p><p class="tx hero-note" style="font-family:var(--sans);font-size:13px;line-height:1.7;max-width:680px;" data-en="These are accounts run with my own money. No outside money is accepted, and nothing here is investment advice. Only weights and returns are published, never amounts. Individual stocks (AE500) are published quarterly with a lag to avoid conflicts of interest. The systematic strategies (VT10, XF4) trade only by fixed rules and are updated weekly." data-kr="모두 개인 자금으로 운용하는 계좌이며 외부 자금은 받지 않습니다. 이 페이지의 어떤 내용도 투자 권유가 아닙니다. 비중과 수익률만 공개하며 금액은 공개하지 않습니다. 개별 종목(AE500)은 이해상충을 막기 위해 분기 단위로 시차를 두고 공개합니다. 시스템 전략(VT10·XF4)은 정해진 규칙으로만 거래하므로 매주 반영합니다.">These are accounts run with my own money. No outside money is accepted, and nothing here is investment advice. Only weights and returns are published, never amounts. Individual stocks (AE500) are published quarterly with a lag to avoid conflicts of interest. The systematic strategies (VT10, XF4) trade only by fixed rules and are updated weekly.</p></div></header>
 
-<main><div class="wrap"><div class="section overview"><h2 class="tx" data-en="Overview" data-kr="한눈에 보기">Overview</h2><div class="wrapscroll"><table class="tbl"><thead><tr><th><span class="tx" data-en="NAME" data-kr="이름">NAME</span></th><th><span class="tx" data-en="STYLE" data-kr="방식">STYLE</span></th><th><span class="tx" data-en="START" data-kr="시작">START</span></th><th><span class="tx" data-en="STATUS" data-kr="상태">STATUS</span></th><th><span class="tx" data-en="HEADLINE MEASURE" data-kr="대표 지표">HEADLINE MEASURE</span></th><th><span class="tx" data-en="UPDATES" data-kr="반영 주기">UPDATES</span></th></tr></thead><tbody><tr><td><a href="#ae500" data-goto="ae500">AE500</a></td><td><span class="tx" data-en="Discretionary" data-kr="재량">Discretionary</span></td><td><span class="tx" data-en="Apr 2024" data-kr="2024-04">Apr 2024</span></td><td><span class="tx" data-en="Running" data-kr="운용 중">Running</span></td><td><span class="tx" data-en="Research picks vs S&amp;P 500" data-kr="리서치 픽 vs S&amp;P 500">Research picks vs S&amp;P 500</span></td><td><span class="tx" data-en="Quarterly, lagged" data-kr="분기, 시차">Quarterly, lagged</span></td></tr><tr><td><a href="#vt10" data-goto="vt10">VT10</a></td><td><span class="tx" data-en="Systematic" data-kr="시스템">Systematic</span></td><td><span class="tx" data-en="7 Jan 2027" data-kr="2027-01-07">7 Jan 2027</span></td><td><span class="tx" data-en="Starting" data-kr="시작 예정">Starting</span></td><td><span class="tx" data-en="36-month verdict vs fixed 70/30" data-kr="36개월 판정 (고정 70/30 대비)">36-month verdict vs fixed 70/30</span></td><td><span class="tx" data-en="Weekly" data-kr="매주">Weekly</span></td></tr><tr><td><a href="#xf4" data-goto="xf4">XF4</a></td><td><span class="tx" data-en="Systematic" data-kr="시스템">Systematic</span></td><td><span class="tx" data-en="22 Oct 2026" data-kr="2026-10-22">22 Oct 2026</span></td><td><span class="tx" data-en="Live test" data-kr="실계좌 테스트">Live test</span></td><td><span class="tx" data-en="52-week verdict (NW t ≥ 2.24)" data-kr="52주 판정 (NW t ≥ 2.24)">52-week verdict (NW t ≥ 2.24)</span></td><td><span class="tx" data-en="Weekly" data-kr="매주">Weekly</span></td></tr></tbody></table></div></div><div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="ae500">KYGMIN AE500<small class="tx" data-en="Discretionary" data-kr="재량 운용">Discretionary</small></button><button class="tab" role="tab" data-tab="vt10">KYGMIN VT10<small class="tx" data-en="Systematic" data-kr="시스템">Systematic</small></button><button class="tab" role="tab" data-tab="xf4">KYGMIN XF4<small class="tx" data-en="Systematic" data-kr="시스템">Systematic</small></button></div><section class="panel" id="panel-ae500" role="tabpanel"><div class="ptitle">KYGMIN AE500</div><p class="tx psub" data-en="Active Equity vs S&amp;P 500 · stocks I choose on my own judgement" data-kr="Active Equity vs S&amp;P 500 · 직접 판단하는 재량 운용">Active Equity vs S&amp;P 500 · stocks I choose on my own judgement</p><span class="pstatus"><span class="tx" data-en="RUNNING SINCE APR 2024" data-kr="2024-04부터 운용 중">RUNNING SINCE APR 2024</span></span><h3 class="tx h3sub" data-en="How it is run" data-kr="운용 원칙">How it is run</h3><ol class="rules"><li><span class="tx" data-en="Buy when the price is well below my own estimate of fair value." data-kr="직접 분석해서 추정한 적정가치보다 주가가 충분히 낮을 때 매수합니다.">Buy when the price is well below my own estimate of fair value.</span></li><li><span class="tx" data-en="Sell when the price reaches fair value, the thesis breaks, or a cheaper opportunity appears." data-kr="적정가치에 도달했을 때, 투자 논거가 깨졌을 때, 더 저렴한 기회가 생겼을 때 매도합니다.">Sell when the price reaches fair value, the thesis breaks, or a cheaper opportunity appears.</span></li><li><span class="tx" data-en="Hold for years. Short-term price moves are not a reason to trade." data-kr="여러 해를 내다봅니다. 단기 가격 움직임으로 사고팔지 않습니다.">Hold for years. Short-term price moves are not a reason to trade.</span></li><li><span class="tx" data-en="Benchmark: the S&amp;P 500 (SPYM). The goal is to beat it over the long run." data-kr="비교 기준은 S&amp;P 500(SPYM)입니다. 장기적으로 이를 넘는 것이 목표입니다.">Benchmark: the S&amp;P 500 (SPYM). The goal is to beat it over the long run.</span></li><li><span class="tx" data-en="Research picks are the core. Money not yet invested sits in SPYM, and the position bought before employment (BAC) is shown separately." data-kr="리서치 픽이 중심입니다. 아직 투자하지 않은 자금은 SPYM에 넣어두고, 입사 전에 산 종목(BAC)은 따로 표시합니다.">Research picks are the core. Money not yet invested sits in SPYM, and the position bought before employment (BAC) is shown separately.</span></li></ol><p class="tx dated" data-en="Written 18 Dec 2026 and applied from that date. Earlier positions are not re-scored against it." data-kr="2026-12-18에 작성했고 이날부터 적용합니다. 그 전 종목을 이 원칙에 맞춰 다시 평가하지 않습니다.">Written 18 Dec 2026 and applied from that date. Earlier positions are not re-scored against it.</p><h3 class="tx h3sub" data-en="Track record" data-kr="운용 기록">Track record</h3><p class="dated" style="margin:-4px 0 14px;"><span class="tx" data-en="PRICES AS OF" data-kr="가격 기준일">PRICES AS OF</span> <span id="asof">—</span></p><div class="stat-grid" id="stats"></div>
+<main><div class="wrap"><div class="section overview"><h2 class="tx" data-en="Overview" data-kr="한눈에 보기">Overview</h2><div class="wrapscroll"><table class="tbl"><thead><tr><th><span class="tx" data-en="NAME" data-kr="이름">NAME</span></th><th><span class="tx" data-en="STYLE" data-kr="방식">STYLE</span></th><th><span class="tx" data-en="START" data-kr="시작">START</span></th><th><span class="tx" data-en="STATUS" data-kr="상태">STATUS</span></th><th><span class="tx" data-en="HEADLINE MEASURE" data-kr="대표 지표">HEADLINE MEASURE</span></th><th><span class="tx" data-en="UPDATES" data-kr="반영 주기">UPDATES</span></th></tr></thead><tbody><tr><td><a href="#ae500" data-goto="ae500">AE500</a></td><td><span class="tx" data-en="Discretionary" data-kr="재량">Discretionary</span></td><td><span class="tx" data-en="Apr 2024" data-kr="2024-04">Apr 2024</span></td><td><span class="tx" data-en="Running" data-kr="운용 중">Running</span></td><td><span class="tx" data-en="Research picks vs S&amp;P 500" data-kr="리서치 픽 vs S&amp;P 500">Research picks vs S&amp;P 500</span></td><td><span class="tx" data-en="Quarterly, lagged" data-kr="분기, 시차">Quarterly, lagged</span></td></tr><tr><td><a href="#vt10" data-goto="vt10">VT10</a></td><td><span class="tx" data-en="Systematic" data-kr="시스템">Systematic</span></td><td><span class="tx" data-en="7 Jan 2027" data-kr="2027-01-07">7 Jan 2027</span></td><td><span class="tx" data-en="Starting" data-kr="시작 예정">Starting</span></td><td><span class="tx" data-en="36-month verdict vs fixed 70/30" data-kr="36개월 판정 (고정 70/30 대비)">36-month verdict vs fixed 70/30</span></td><td><span class="tx" data-en="Weekly" data-kr="매주">Weekly</span></td></tr><tr><td><a href="#xf4" data-goto="xf4">XF4</a></td><td><span class="tx" data-en="Systematic" data-kr="시스템">Systematic</span></td><td><span class="tx" data-en="22 Oct 2026" data-kr="2026-10-22">22 Oct 2026</span></td><td><span class="tx" data-en="Live test" data-kr="실계좌 테스트">Live test</span></td><td><span class="tx" data-en="52-week verdict (NW t ≥ 2.24)" data-kr="52주 판정 (NW t ≥ 2.24)">52-week verdict (NW t ≥ 2.24)</span></td><td><span class="tx" data-en="Weekly" data-kr="매주">Weekly</span></td></tr></tbody></table></div></div><div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="ae500">KYGMIN AE500<small class="tx" data-en="Discretionary" data-kr="재량 운용">Discretionary</small></button><button class="tab" role="tab" data-tab="vt10">KYGMIN VT10<small class="tx" data-en="Systematic" data-kr="시스템">Systematic</small></button><button class="tab" role="tab" data-tab="xf4">KYGMIN XF4<small class="tx" data-en="Systematic" data-kr="시스템">Systematic</small></button></div><section class="panel" id="panel-ae500" role="tabpanel"><div class="ptitle">KYGMIN AE500</div><p class="tx psub" data-en="Active Equity vs S&amp;P 500 · stocks I choose on my own judgement" data-kr="Active Equity vs S&amp;P 500 · 직접 판단하는 재량 운용">Active Equity vs S&amp;P 500 · stocks I choose on my own judgement</p><span class="pstatus"><span class="tx" data-en="RUNNING SINCE APR 2024" data-kr="2024-04부터 운용 중">RUNNING SINCE APR 2024</span></span><h3 class="tx h3sub" data-en="How it is run" data-kr="운용 원칙">How it is run</h3><ol class="rules"><li><span class="tx" data-en="Buy when the price is well below my own estimate of fair value." data-kr="직접 분석해서 추정한 적정가치보다 주가가 충분히 낮을 때 매수합니다.">Buy when the price is well below my own estimate of fair value.</span></li><li><span class="tx" data-en="Sell when the price reaches fair value, the thesis breaks, or a cheaper opportunity appears." data-kr="적정가치에 도달했을 때, 투자 논거가 깨졌을 때, 더 저렴한 기회가 생겼을 때 매도합니다.">Sell when the price reaches fair value, the thesis breaks, or a cheaper opportunity appears.</span></li><li><span class="tx" data-en="Hold for years. Short-term price moves are not a reason to trade." data-kr="여러 해를 내다봅니다. 단기 가격 움직임으로 사고팔지 않습니다.">Hold for years. Short-term price moves are not a reason to trade.</span></li><li><span class="tx" data-en="Benchmark: the S&amp;P 500 (SPYM). The goal is to beat it over the long run." data-kr="비교 기준은 S&amp;P 500(SPYM)입니다. 장기적으로 이를 넘는 것이 목표입니다.">Benchmark: the S&amp;P 500 (SPYM). The goal is to beat it over the long run.</span></li><li><span class="tx" data-en="Research picks are the core. Money not yet invested sits in SPYM, and the position bought before employment (BAC) is shown separately." data-kr="리서치 픽이 중심입니다. 아직 투자하지 않은 자금은 SPYM에 넣어두고, 입사 전에 산 종목(BAC)은 따로 표시합니다.">Research picks are the core. Money not yet invested sits in SPYM, and the position bought before employment (BAC) is shown separately.</span></li></ol><p class="tx dated" data-en="Written 18 Dec 2026 and applied from that date. Earlier positions are not re-scored against it." data-kr="2026-12-18에 작성했고 이날부터 적용합니다. 그 전 종목을 이 원칙에 맞춰 다시 평가하지 않습니다.">Written 18 Dec 2026 and applied from that date. Earlier positions are not re-scored against it.</p><h3 class="tx h3sub" data-en="Track record" data-kr="운용 기록">Track record</h3><p class="dated" style="margin:-4px 0 14px;"><span class="tx" data-en="PRICES AS OF" data-kr="가격 기준일">PRICES AS OF</span> <span id="asof">—</span></p><div class="stat-grid" id="stats"></div><div id="riskbox" class="riskbox"></div>
 
       <div class="chartcard">
 
@@ -373,7 +382,7 @@ window.KYG_TX=(function(){
 
   function render(){
     document.getElementById('asof').textContent=D.portfolio.as_of;
-    renderStats(); renderSleevePick(); renderChart(); renderSeriesTable(); renderHoldings();
+    renderStats(); renderRisk(); renderSleevePick(); renderChart(); renderSeriesTable(); renderHoldings();
     window.KYG_TX.scan(document);
   }
 
@@ -416,6 +425,75 @@ window.KYG_TX=(function(){
     });
   }
 
+
+  /* ── 리스크 지표 + 청산 종목 적중률. 리서치 픽 슬리브 고정.
+        S&P 쪽은 시계열의 bench(같은 금액을 같은 시점에 S&P에 넣었을 때)다.
+        월말 데이터라 거칠다 — 판정이 아니라 나란히 보여주기만 한다. ── */
+  function seriesStats(pts){
+    var v=[1].concat(pts.map(function(x){return 1+x[1];}));
+    var r=[];for(var i=1;i<v.length;i++)r.push(v[i]/v[i-1]-1);
+    var n=r.length,m=0;r.forEach(function(x){m+=x;});m/=n;
+    var sd=0;r.forEach(function(x){sd+=(x-m)*(x-m);});sd=Math.sqrt(sd/(n-1));
+    var pk=v[0],mdd=0;v.forEach(function(x){pk=Math.max(pk,x);mdd=Math.min(mdd,x/pk-1);});
+    return {n:n,tot:v[v.length-1]-1,ann:Math.pow(v[v.length-1],12/n)-1,vol:sd*Math.sqrt(12),
+            sharpe:(m-RF/12)/sd*Math.sqrt(12),mdd:mdd};
+  }
+  var RF=0.04;
+  function renderRisk(){
+    var box=document.getElementById('riskbox');if(!box)return;box.innerHTML='';
+    var se=(D.portfolio.series||[]).filter(function(x){return x.key==='picks';})[0];
+    if(!se||!se.points||se.points.length<6)return;
+    var a=seriesStats(se.points),b=seriesStats(se.bench);
+    var n=a.n, y=n>=36;
+    var first=se.points[0][0],last=se.points[se.points.length-1][0];
+    box.appendChild(tx('h3','','Research picks — risk and return ('+first+' ~ '+last+')','리서치 픽 — 수익과 위험 ('+first+' ~ '+last+')'));
+    var w=el('div','wrapscroll'),t=el('table','tbl');w.appendChild(t);box.appendChild(w);
+    var th=el('tr');[['','' ],['Research picks','리서치 픽'],['S&P 500','S&P 500']]
+      .forEach(function(h){var c=el('th');c.appendChild(tx('span','',h[0],h[1]));th.appendChild(c);});
+    var hd=el('thead');hd.appendChild(th);t.appendChild(hd);var tb=el('tbody');t.appendChild(tb);
+    function f2(v){return v.toFixed(2);}
+    function row(en,kr,va,vb,fmt,hib){
+      var tr=el('tr'),c=el('td');c.appendChild(tx('span','',en,kr));tr.appendChild(c);
+      var ca=el('td','',fmt(va)),cb=el('td','',fmt(vb));
+      if(hib!==null){var win=hib?va>vb:va<vb;ca.className=win?'win':'lose';}
+      tr.appendChild(ca);tr.appendChild(cb);tb.appendChild(tr);
+    }
+    function pp(v){return pct(v,1);}
+    function pl(v){return (v*100).toFixed(1)+'%';}
+    row('Cumulative return','누적 수익률',a.tot,b.tot,pp,true);
+    row(y?'CAGR':'Annualised return ('+n+' months)',y?'CAGR':'연환산 수익률 ('+n+'개월)',a.ann,b.ann,pp,true);
+    row('Volatility (annualised)','변동성 (연)',a.vol,b.vol,pl,false);
+    row('Max drawdown (month-end)','최대낙폭 (월말 기준)',a.mdd,b.mdd,function(v){return v===0?'0.0%':pp(v);},true);
+    row('Sharpe ratio','샤프 비율',a.sharpe,b.sharpe,f2,true);
+    // 적중률
+    var hitbox=el('div');box.appendChild(hitbox);
+    fetch('research/prices.json').then(function(r){return r.json();}).then(function(P){
+      var spx=(P.month_end_close||{})[(D.portfolio.reference||{}).ticker||'SPYM']||{};
+      var cl=D.portfolio.positions.filter(function(p){return p.role==='pick'&&p.status==='closed'&&p.opened&&p.closed_m&&p.avg_sell;});
+      var rows=[],wins=0;
+      cl.forEach(function(p){
+        var s0=spx[p.opened],s1=spx[p.closed_m];if(!s0||!s1)return;
+        var rs=p.avg_sell/p.avg_buy-1,rb=s1/s0-1;if(rs>rb)wins++;rows.push([p,rs,rb]);});
+      if(!rows.length)return;
+      var h=el('div','hit');
+      h.appendChild(el('span','big',wins+' / '+rows.length));
+      h.appendChild(tx('span','lbl','closed picks that beat the S&P 500 over the same holding period','청산한 리서치 픽 중 보유 기간 동안 S&P 500을 이긴 종목'));
+      hitbox.appendChild(h);
+      var w2=el('div','wrapscroll'),t2=el('table','tbl');w2.appendChild(t2);hitbox.appendChild(w2);
+      var h2=el('tr');[['Pick','종목'],['Held','보유 기간'],['Pick return','종목 수익률'],['S&P 500','S&P 500']]
+        .forEach(function(x){var c=el('th');c.appendChild(tx('span','',x[0],x[1]));h2.appendChild(c);});
+      var hh=el('thead');hh.appendChild(h2);t2.appendChild(hh);var b2=el('tbody');t2.appendChild(b2);
+      rows.forEach(function(x){var tr=el('tr');
+        tr.appendChild(el('td','',x[0].ticker));tr.appendChild(el('td','',x[0].opened+' ~ '+x[0].closed_m));
+        tr.appendChild(el('td',x[1]>x[2]?'win':'lose',pct(x[1],1)));tr.appendChild(el('td','',pct(x[2],1)));b2.appendChild(tr);});
+      var nt=tx('p','rnote','Small sample: '+rows.length+' closed pick'+(rows.length>1?'s':'')+' so far. S&P 500 leg uses SPYM month-end closes from the month of entry to the month of exit; pick return uses the average buy and sell prices. Dividends excluded on both sides.',
+        '표본이 작습니다: 지금까지 청산한 리서치 픽은 '+rows.length+'개입니다. S&P 500은 매수한 달부터 매도한 달까지 SPYM 월말 종가로, 종목은 평균 매수가·매도가로 계산했습니다. 양쪽 모두 배당은 뺐습니다.');
+      hitbox.appendChild(nt);window.KYG_TX.scan(hitbox);
+    }).catch(function(e){console.error('HIT FAIL',e);});
+    box.appendChild(tx('p','rnote',
+      'S&P 500 = the same money put into the S&P 500 on the same dates. Month-end data, '+n+' months'+(y?'':' — too short to call a CAGR; shown as an annualised figure until 36 months')+'. Sharpe assumes a 4% risk-free rate. No target was set in advance, so this is a side-by-side, not a pass/fail.',
+      'S&P 500은 같은 금액을 같은 시점에 S&P 500에 넣었을 때의 결과입니다. 월말 데이터 '+n+'개월 기준입니다'+(y?'':'. 아직 CAGR이라 부르기엔 짧아 36개월이 될 때까지 연환산 수치로 표시합니다')+'. 샤프 비율은 무위험 수익률 연 4%를 가정했습니다. 미리 정한 목표가 없었기 때문에 합격·불합격 판정이 아니라 나란히 비교만 합니다.'));
+  }
   function mnum(m){ return parseInt(m.slice(0,4),10)*12 + parseInt(m.slice(5,7),10) - 1; }
   var SLCOL={all:'#2BB673',ex_eq:'#A32D2D',stocks:'#2F6FB5',picks:'#C77B0A'};
   var picked=['picks'];
